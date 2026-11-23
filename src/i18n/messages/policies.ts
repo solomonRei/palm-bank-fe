@@ -1,0 +1,88 @@
+import { defineMessages } from '..'
+
+export const policies = defineMessages({
+  en: {
+    title: 'Policies',
+    description:
+      'Limits and thresholds as layers over the code: account → registration type → account type → global → code default. The most specific layer wins.',
+    readOnly: (user: string) => `Read-only for ${user}`,
+    readOnlyDesc: 'Only Home Office (HO) users can change policies. Switch user in the sidebar.',
+    effective: 'Effective values',
+    effectiveDesc: 'What the rules engine uses for one account, and which layer it came from',
+    codeDefault: 'Code default',
+    addOverride: 'Add override',
+    removeOverride: 'Remove override',
+    overrideSaved: 'Override saved — applies to the next eligibility check',
+    overrideRemoved: 'Override removed',
+    dialog: {
+      title: (key: string) => `Override ${key}`,
+      scope: 'Scope',
+      account: 'Account',
+      select: 'Select',
+      value: 'Value',
+      save: 'Save override',
+    },
+    scopeHints: {
+      ACCOUNT: 'One account, by id',
+      REGISTRATION_TYPE: 'e.g. every Roth IRA',
+      ACCOUNT_TYPE: 'Current, brokerage or custody',
+      GLOBAL: 'Every account',
+    },
+  },
+  ro: {
+    title: 'Politici',
+    description:
+      'Limite și praguri ca straturi peste cod: cont → tip de înregistrare → tip de cont → global → valoare implicită din cod. Câștigă stratul cel mai specific.',
+    readOnly: (user) => `Doar citire pentru ${user}`,
+    readOnlyDesc: 'Doar utilizatorii Home Office (HO) pot modifica politicile. Schimbă utilizatorul din bara laterală.',
+    effective: 'Valori efective',
+    effectiveDesc: 'Ce folosește motorul de reguli pentru un cont și din ce strat provine',
+    codeDefault: 'Implicit în cod',
+    addOverride: 'Adaugă suprascriere',
+    removeOverride: 'Elimină suprascrierea',
+    overrideSaved: 'Suprascriere salvată — se aplică la următoarea verificare de eligibilitate',
+    overrideRemoved: 'Suprascriere eliminată',
+    dialog: {
+      title: (key) => `Suprascrie ${key}`,
+      scope: 'Domeniu',
+      account: 'Cont',
+      select: 'Selectează',
+      value: 'Valoare',
+      save: 'Salvează',
+    },
+    scopeHints: {
+      ACCOUNT: 'Un singur cont, după id',
+      REGISTRATION_TYPE: 'ex. toate conturile Roth IRA',
+      ACCOUNT_TYPE: 'Curent, brokeraj sau custodie',
+      GLOBAL: 'Toate conturile',
+    },
+  },
+  ru: {
+    title: 'Политики',
+    description:
+      'Лимиты и пороги как слои поверх кода: счёт → тип регистрации → тип счёта → глобально → значение в коде. Побеждает наиболее конкретный слой.',
+    readOnly: (user) => `Только чтение для ${user}`,
+    readOnlyDesc: 'Менять политики могут только пользователи головного офиса (HO). Смените пользователя в боковой панели.',
+    effective: 'Действующие значения',
+    effectiveDesc: 'Что использует движок правил для одного счёта и из какого слоя взято значение',
+    codeDefault: 'Значение в коде',
+    addOverride: 'Добавить переопределение',
+    removeOverride: 'Удалить переопределение',
+    overrideSaved: 'Переопределение сохранено — применится при следующей проверке допустимости',
+    overrideRemoved: 'Переопределение удалено',
+    dialog: {
+      title: (key) => `Переопределение ${key}`,
+      scope: 'Область',
+      account: 'Счёт',
+      select: 'Выберите',
+      value: 'Значение',
+      save: 'Сохранить',
+    },
+    scopeHints: {
+      ACCOUNT: 'Один счёт по id',
+      REGISTRATION_TYPE: 'напр. все Roth IRA',
+      ACCOUNT_TYPE: 'Текущий, брокерский или депозитарный',
+      GLOBAL: 'Все счета',
+    },
+  },
+})
