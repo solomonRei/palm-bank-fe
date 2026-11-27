@@ -1,0 +1,44 @@
+# Rendered by the nginx image's envsubst step at start-up (see Dockerfile ENV).
+# The longest matching prefix wins, so /api/iam, /api/portfolio and /api/alerts go to their
+# services and every other /api route goes to EligibilityService.
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+
+    location /api/iam/       { proxy_pass ${IAM_UPSTREAM}; }
+    location /api/portfolio/ { proxy_pass ${PORTFOLIO_UPSTREAM}; }
+
+    # Server-sent events: no buffering, long-lived connection.
+    location = /api/alerts/stream {
+        proxy_pass ${ALERTS_UPSTREAM};
+        proxy_set_header Connection '';
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 1h;
+        chunked_transfer_encoding off;
+    }
+    location /api/alerts     { proxy_pass ${ALERTS_UPSTREAM}; }
+    location /api/           { proxy_pass ${ELIGIBILITY_UPSTREAM}; }
+
+    # Hashed assets are immutable; index.html is not cached so deploys show up at once.
+    location /assets/ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+        try_files $uri =404;
+    }
+
+    # Client-side routing: unknown paths render the SPA.
+    location / {
+        add_header Cache-Control "no-cache";
+        try_files $uri $uri/ /index.html;
+    }
+}
